@@ -2,9 +2,7 @@
 venv/
 __pycache__/
 *.pyc
-data/*.db
+data/*.db*
 data/raw/
 data/summaries/
 .DS_Store
-SPEC.md
-AGENTS.md
