@@ -288,6 +288,17 @@ def get_summary_by_id(
     return _row_to_summary_dict(row) if row is not None else None
 
 
+def get_pending_filings(
+    db_path: str | Path = config.DB_PATH,
+) -> list[dict[str, Any]]:
+    """Return all filings with status='pending' ordered oldest-first."""
+    with _connect(db_path) as conn:
+        rows = conn.execute(
+            "SELECT * FROM filings WHERE status = 'pending' ORDER BY id ASC"
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
 def get_pipeline_stats(db_path: str | Path = config.DB_PATH) -> dict[str, Any]:
     """Return filing counts grouped by status and total summaries count."""
     with _connect(db_path) as conn:
@@ -345,11 +356,16 @@ if __name__ == "__main__":
         # Non-duplicate
         assert is_duplicate_filing("HDFCBANK", "2026-10-15", db_path=test_db) is False
 
+        pending = get_pending_filings(db_path=test_db)
+        assert len(pending) == 1
+        assert pending[0]["id"] == filing_id
+
         update_filing_status(
             filing_id=filing_id,
             status="processed",
             db_path=test_db,
         )
+        assert get_pending_filings(db_path=test_db) == []
 
         sample_summary = {
             "company": "Tata Consultancy Services Ltd",

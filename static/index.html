@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-950 text-gray-100">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finosauras — Live Concall Pipeline</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+    /* Smooth sidebar card selection */
+    .summary-card { transition: background 0.15s ease, border-color 0.15s ease; }
+    .summary-card.active { background: #1e3a5f; border-color: #3b82f6; }
+
+    /* Toast animations */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to   { opacity: 0; }
+    }
+    .toast-enter { animation: slideUp 0.3s ease forwards; }
+    .toast-exit  { animation: fadeOut 0.4s ease forwards; }
+
+    /* Pulse dot */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+    .pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+    /* Tab active underline */
+    .tab-btn.active { border-bottom: 2px solid #3b82f6; color: #60a5fa; }
+    .tab-btn        { border-bottom: 2px solid transparent; }
+
+    /* JSON/MD pre */
+    pre.code-view {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    /* Status pill colours */
+    .pill-idle       { background: #374151; }
+    .pill-polling    { background: #1d4ed8; }
+    .pill-processing { background: #7c3aed; }
+    .pill-sleeping   { background: #064e3b; }
+    .pill-stopped    { background: #991b1b; }
+  </style>
+</head>
+<body class="h-full flex flex-col overflow-hidden">
+
+<!-- ═══════════════════════════════════════════════════════════
+     TOP STATUS BAR
+══════════════════════════════════════════════════════════════ -->
+<header class="flex-none flex items-center gap-4 px-4 py-2.5 bg-gray-900 border-b border-gray-800 z-20 select-none">
+  <!-- Brand -->
+  <div class="flex items-center gap-2 mr-auto">
+    <span class="text-blue-400 text-xl font-bold tracking-tight">🦕 Finosauras</span>
+    <span class="hidden sm:inline text-gray-500 text-sm">— Live Concall Pipeline</span>
+  </div>
+
+  <!-- Currently processing -->
+  <div id="processing-pill" class="hidden items-center gap-1.5 bg-purple-900/60 border border-purple-700 rounded-full px-3 py-1 text-purple-300 text-xs font-medium">
+    <svg class="w-3 h-3 pulse-dot" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+    <span>Processing:</span>
+    <span id="processing-label" class="text-purple-100 font-semibold"></span>
+  </div>
+
+  <!-- Telemetry chips -->
+  <div class="hidden md:flex items-center gap-2 text-xs text-gray-400">
+    <span class="bg-gray-800 rounded px-2 py-1">
+      🏢 <span id="hdr-companies">—</span> cos
+    </span>
+    <span class="bg-gray-800 rounded px-2 py-1">
+      ✅ <span id="hdr-processed">—</span>
+    </span>
+    <span class="bg-gray-800 rounded px-2 py-1">
+      🕐 <span id="hdr-pending">—</span> pending
+    </span>
+    <span id="poller-pill" class="rounded px-2 py-1 font-semibold capitalize pill-idle">idle</span>
+    <span class="bg-gray-800 rounded px-2 py-1 text-gray-500 text-[11px]" id="hdr-last-poll">never polled</span>
+  </div>
+
+  <!-- WS badge -->
+  <div class="flex items-center gap-1.5 text-xs font-medium">
+    <span id="ws-dot" class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+    <span id="ws-label" class="text-amber-400">Connecting…</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN TWO-PANE LAYOUT
+══════════════════════════════════════════════════════════════ -->
+<main class="flex flex-1 overflow-hidden">
+
+  <!-- ───────── LEFT SIDEBAR ───────── -->
+  <aside class="w-72 flex-none flex flex-col bg-gray-900 border-r border-gray-800 overflow-hidden">
+
+    <!-- Search -->
+    <div class="p-3 border-b border-gray-800">
+      <input id="search-input" type="search" placeholder="Filter by company, symbol, quarter…"
+             class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500
+                    focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent" />
+    </div>
+
+    <!-- Summary count badge -->
+    <div class="px-3 pt-2 pb-1 flex items-center justify-between">
+      <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Summaries</span>
+      <span id="summary-count-badge" class="text-xs bg-blue-900/50 text-blue-300 px-2 py-0.5 rounded-full">0</span>
+    </div>
+
+    <!-- Scrollable card list -->
+    <div id="sidebar-list" class="flex-1 overflow-y-auto px-2 pb-3 space-y-1.5">
+      <!-- Populated by JS -->
+      <div id="empty-state" class="flex flex-col items-center justify-center h-full text-center text-gray-600 py-16 px-4">
+        <div class="text-4xl mb-3">📡</div>
+        <div class="text-sm font-medium text-gray-500">Watching NSE/BSE…</div>
+        <div class="text-xs mt-1 text-gray-600">Summaries will stream here automatically</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ───────── RIGHT MAIN PANEL ───────── -->
+  <section class="flex-1 flex flex-col overflow-hidden bg-gray-950">
+
+    <!-- Empty / welcome state -->
+    <div id="welcome-panel" class="flex-1 flex flex-col items-center justify-center text-center text-gray-700 select-none">
+      <div class="text-6xl mb-4">🦕</div>
+      <div class="text-xl font-semibold text-gray-500">Select a summary to read</div>
+      <div class="text-sm mt-1 text-gray-600">or wait for new filings to arrive live</div>
+    </div>
+
+    <!-- Summary reader (hidden until selection) -->
+    <div id="reader-panel" class="hidden flex-1 flex flex-col overflow-hidden">
+
+      <!-- Reader header -->
+      <div class="flex-none px-6 py-4 border-b border-gray-800 bg-gray-900">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="rd-company" class="text-lg font-bold text-white truncate"></h1>
+              <span id="rd-source-badge" class="text-xs font-bold px-2 py-0.5 rounded"></span>
+              <a id="rd-source-link" href="#" target="_blank" rel="noopener"
+                 class="hidden text-xs text-blue-400 hover:text-blue-300 underline">↗ Source PDF</a>
+            </div>
+            <div class="flex flex-wrap gap-x-4 gap-y-0.5 mt-1 text-sm text-gray-400">
+              <span>NSE: <span id="rd-nse" class="text-gray-200 font-mono text-xs"></span></span>
+              <span>BSE: <span id="rd-scrip" class="text-gray-200 font-mono text-xs"></span></span>
+              <span id="rd-quarter-wrap">Quarter: <span id="rd-quarter" class="text-gray-200"></span></span>
+              <span id="rd-date-wrap" class="hidden">Call date: <span id="rd-date" class="text-gray-200"></span></span>
+            </div>
+          </div>
+          <!-- View tabs -->
+          <div class="flex-none flex items-center gap-1">
+            <div class="flex border-b border-gray-700">
+              <button class="tab-btn active px-3 py-1.5 text-sm text-gray-200 hover:text-blue-400 transition-colors" data-tab="structured">Structured</button>
+              <button class="tab-btn px-3 py-1.5 text-sm text-gray-400 hover:text-blue-400 transition-colors" data-tab="markdown">Markdown</button>
+              <button class="tab-btn px-3 py-1.5 text-sm text-gray-400 hover:text-blue-400 transition-colors" data-tab="json">JSON</button>
+            </div>
+            <button id="copy-btn"
+                    class="ml-2 flex items-center gap-1 text-xs text-gray-400 hover:text-white bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded px-2.5 py-1.5 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab content area -->
+      <div class="flex-1 overflow-y-auto">
+
+        <!-- STRUCTURED VIEW -->
+        <div id="tab-structured" class="tab-content px-6 py-5 space-y-6">
+
+          <!-- TL;DR -->
+          <div>
+            <h2 class="section-title text-xs uppercase tracking-widest text-blue-400 font-semibold mb-2">TL;DR</h2>
+            <div id="s-tldr" class="bg-blue-950/50 border border-blue-800/50 rounded-xl p-4 space-y-1.5"></div>
+          </div>
+
+          <!-- Key Metrics -->
+          <div>
+            <h2 class="section-title text-xs uppercase tracking-widest text-emerald-400 font-semibold mb-2">Key Metrics</h2>
+            <div id="s-metrics-wrap">
+              <table class="w-full text-sm border-collapse">
+                <thead>
+                  <tr class="text-left text-gray-500 border-b border-gray-800">
+                    <th class="pb-2 pr-4 font-medium w-1/4">Metric</th>
+                    <th class="pb-2 pr-4 font-medium w-1/4">Value</th>
+                    <th class="pb-2 font-medium">Context</th>
+                  </tr>
+                </thead>
+                <tbody id="s-metrics" class="divide-y divide-gray-800/50"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Guidance -->
+          <div>
+            <h2 class="section-title text-xs uppercase tracking-widest text-violet-400 font-semibold mb-2">Guidance &amp; Outlook</h2>
+            <ul id="s-guidance" class="space-y-1.5 text-sm text-gray-300"></ul>
+          </div>
+
+          <!-- Management Commentary -->
+          <div>
+            <h2 class="section-title text-xs uppercase tracking-widest text-cyan-400 font-semibold mb-2">Management Commentary</h2>
+            <ul id="s-mgmt" class="space-y-1.5 text-sm text-gray-300"></ul>
+          </div>
+
+          <!-- Segment Performance -->
+          <div>
+            <h2 class="section-title text-xs uppercase tracking-widest text-teal-400 font-semibold mb-2">Segment Performance</h2>
+            <div id="s-segments" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Notable Q&A -->
+          <div>
+            <h2 class="section-title text-xs uppercase tracking-widest text-pink-400 font-semibold mb-2">Notable Q&amp;A</h2>
+            <div id="s-qa" class="space-y-4"></div>
+          </div>
+
+          <!-- Risks -->
+          <div>
+            <h2 class="section-title text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">Risks &amp; Concerns</h2>
+            <div id="s-risks-wrap" class="bg-amber-950/30 border border-amber-900/40 rounded-xl p-4">
+              <ul id="s-risks" class="space-y-1.5 text-sm text-amber-200/90"></ul>
+            </div>
+          </div>
+
+        </div><!-- /tab-structured -->
+
+        <!-- MARKDOWN VIEW -->
+        <div id="tab-markdown" class="tab-content hidden px-6 py-5">
+          <pre id="md-view" class="code-view text-gray-300 bg-gray-900/60 rounded-xl p-4 leading-relaxed"></pre>
+        </div>
+
+        <!-- JSON VIEW -->
+        <div id="tab-json" class="tab-content hidden px-6 py-5">
+          <pre id="json-view" class="code-view text-green-300 bg-gray-900/60 rounded-xl p-4"></pre>
+        </div>
+
+      </div><!-- /scroll area -->
+    </div><!-- /reader-panel -->
+
+  </section>
+</main>
+
+<!-- Toast container -->
+<div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ── Utilities ────────────────────────────────────────────── */
+const esc = (str) => {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function fmtDate(iso) {
+  if (!iso) return '';
+  try {
+    return new Date(iso).toLocaleString('en-IN', {
+      day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
+    });
+  } catch { return iso; }
+}
+
+function relTime(iso) {
+  if (!iso) return 'never';
+  try {
+    const diff = Date.now() - new Date(iso).getTime();
+    const s = Math.floor(diff / 1000);
+    if (s < 60) return `${s}s ago`;
+    const m = Math.floor(s / 60);
+    if (m < 60) return `${m}m ago`;
+    return `${Math.floor(m / 60)}h ago`;
+  } catch { return iso; }
+}
+
+function emptyEl(el) { el.innerHTML = ''; }
+
+/* ── Toast ──────────────────────────────────────────────────── */
+function showToast(msg, color = 'blue') {
+  const palettes = {
+    blue:   'bg-blue-900 border-blue-700 text-blue-100',
+    green:  'bg-green-900 border-green-700 text-green-100',
+    amber:  'bg-amber-900 border-amber-700 text-amber-100',
+  };
+  const cls = palettes[color] || palettes.blue;
+  const el = document.createElement('div');
+  el.className = `pointer-events-auto max-w-xs border rounded-xl px-4 py-2.5 text-sm shadow-xl toast-enter ${cls}`;
+  el.textContent = msg;
+  $('#toast-container').appendChild(el);
+  setTimeout(() => {
+    el.classList.remove('toast-enter');
+    el.classList.add('toast-exit');
+    setTimeout(() => el.remove(), 450);
+  }, 3500);
+}
+
+/* ── State ──────────────────────────────────────────────────── */
+let summaries = [];          // array of summary objects, newest-first
+let selectedId = null;       // currently open summary id
+let activeTab = 'structured';
+let wsReady = false;
+let ws = null;
+let reconnectTimer = null;
+let healthInterval = null;
+
+/* ── Poller-status pill helper ─────────────────────────────── */
+const STATUS_CLASSES = {
+  idle:       'pill-idle text-gray-300',
+  polling:    'pill-polling text-blue-100',
+  processing: 'pill-processing text-purple-100',
+  sleeping:   'pill-sleeping text-green-200',
+  stopped:    'pill-stopped text-red-100',
+};
+function setPollerPill(status) {
+  const pill = $('#poller-pill');
+  for (const cls of Object.values(STATUS_CLASSES)) cls.split(' ').forEach(c => pill.classList.remove(c));
+  const active = STATUS_CLASSES[status] || STATUS_CLASSES.idle;
+  active.split(' ').forEach(c => pill.classList.add(c));
+  pill.textContent = status || 'idle';
+}
+
+/* ── Health ──────────────────────────────────────────────────── */
+async function fetchHealth() {
+  try {
+    const res = await fetch('/api/health');
+    if (!res.ok) return;
+    const h = await res.json();
+
+    $('#hdr-companies').textContent = h.companies_tracked ?? '—';
+    const stats = h.stats || {};
+    const filings = stats.filings_by_status || {};
+    $('#hdr-processed').textContent = `${filings.processed ?? 0} processed`;
+    $('#hdr-pending').textContent = filings.pending ?? 0;
+    setPollerPill(h.poller_status);
+    $('#hdr-last-poll').textContent = h.last_poll_at ? relTime(h.last_poll_at) : 'never polled';
+
+    // Currently processing pill
+    const cp = h.currently_processing;
+    const cpPill = $('#processing-pill');
+    if (cp) {
+      cpPill.classList.remove('hidden');
+      cpPill.classList.add('flex');
+      $('#processing-label').textContent = cp;
+    } else {
+      cpPill.classList.add('hidden');
+      cpPill.classList.remove('flex');
+    }
+  } catch { /* silently ignore */ }
+}
+
+/* ── Summaries list ─────────────────────────────────────────── */
+function upsertSummary(item) {
+  const idx = summaries.findIndex(s => s.id === item.id);
+  if (idx === -1) {
+    summaries.unshift(item);   // newest first
+  } else {
+    summaries[idx] = item;
+  }
+}
+
+function getFilteredSummaries() {
+  const q = ($('#search-input').value || '').trim().toLowerCase();
+  if (!q) return summaries;
+  return summaries.filter(s =>
+    (s.company || '').toLowerCase().includes(q) ||
+    (s.nse_symbol || '').toLowerCase().includes(q) ||
+    (s.quarter || '').toLowerCase().includes(q)
+  );
+}
+
+function sourceBadgeClass(source) {
+  if ((source || '').toUpperCase() === 'NSE') return 'bg-blue-900/60 text-blue-300 border border-blue-800';
+  if ((source || '').toUpperCase() === 'BSE') return 'bg-orange-900/60 text-orange-300 border border-orange-800';
+  return 'bg-gray-700 text-gray-300 border border-gray-600';
+}
+
+function renderSidebarCard(s) {
+  const isActive = s.id === selectedId;
+  const div = document.createElement('div');
+  div.className = `summary-card cursor-pointer border rounded-lg px-3 py-2.5 ${isActive ? 'active border-blue-700' : 'border-gray-800 hover:bg-gray-800/50'}`;
+  div.dataset.id = s.id;
+  div.innerHTML = `
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-mono text-sm font-semibold text-gray-100 truncate">${esc(s.nse_symbol)}</span>
+      <span class="flex-none text-xs font-bold px-1.5 py-0.5 rounded ${sourceBadgeClass(s.source)}">${esc(s.source)}</span>
+    </div>
+    <div class="text-xs text-gray-400 mt-0.5 truncate">${esc(s.company)}</div>
+    <div class="flex items-center justify-between mt-1">
+      <span class="text-xs text-blue-400">${esc(s.quarter)}</span>
+      <span class="text-[11px] text-gray-600">${esc(s.call_date || '')}</span>
+    </div>`;
+  div.addEventListener('click', () => openSummary(s.id));
+  return div;
+}
+
+function renderSidebar() {
+  const list = $('#sidebar-list');
+  const filtered = getFilteredSummaries();
+  $('#summary-count-badge').textContent = filtered.length;
+
+  // Clear existing cards but keep empty-state element
+  $$('.summary-card', list).forEach(el => el.remove());
+
+  if (filtered.length === 0) {
+    $('#empty-state').style.display = '';
+    return;
+  }
+  $('#empty-state').style.display = 'none';
+
+  const frag = document.createDocumentFragment();
+  for (const s of filtered) {
+    frag.appendChild(renderSidebarCard(s));
+  }
+  list.appendChild(frag);
+}
+
+/* ── Summary reader ─────────────────────────────────────────── */
+function bullet(text) {
+  return `<li class="flex gap-2"><span class="mt-1 flex-none text-current opacity-50">•</span><span>${esc(text)}</span></li>`;
+}
+
+function noneNote(label) {
+  return `<p class="text-gray-600 text-sm italic">None reported for ${esc(label)}.</p>`;
+}
+
+function openSummary(id) {
+  selectedId = id;
+  renderSidebar();   // re-render cards to update active state
+
+  const s = summaries.find(x => x.id === id);
+  if (!s) return;
+
+  const data = s.data || {};
+
+  // Header
+  $('#rd-company').textContent   = s.company || data.company || '';
+  $('#rd-nse').textContent       = s.nse_symbol || data.nse_symbol || '';
+  $('#rd-scrip').textContent     = s.scrip_code || data.scrip_code || '';
+  $('#rd-quarter').textContent   = s.quarter || data.quarter || '';
+
+  const callDate = s.call_date || data.call_date;
+  if (callDate) {
+    $('#rd-date').textContent = callDate;
+    $('#rd-date-wrap').classList.remove('hidden');
+  } else {
+    $('#rd-date-wrap').classList.add('hidden');
+  }
+
+  const src = s.source || data.source || '';
+  const badge = $('#rd-source-badge');
+  badge.textContent = src;
+  badge.className = `text-xs font-bold px-2 py-0.5 rounded ${sourceBadgeClass(src)}`;
+
+  const srcUrl = s.source_url || data.source_url;
+  const link = $('#rd-source-link');
+  if (srcUrl) {
+    link.href = srcUrl;
+    link.classList.remove('hidden');
+  } else {
+    link.classList.add('hidden');
+  }
+
+  // ── Structured tab ──
+  // TL;DR
+  const tldrEl = $('#s-tldr');
+  emptyEl(tldrEl);
+  const tldr = data.tldr || [];
+  if (tldr.length) {
+    tldrEl.innerHTML = `<ul class="space-y-1.5 text-sm text-blue-100">${tldr.map(bullet).join('')}</ul>`;
+  } else {
+    tldrEl.innerHTML = `<p class="text-blue-900/70 text-sm italic">No TL;DR available.</p>`;
+  }
+
+  // Key Metrics
+  const metrics = data.key_metrics || [];
+  const tbody = $('#s-metrics');
+  emptyEl(tbody);
+  const metricsWrap = $('#s-metrics-wrap');
+  if (metrics.length) {
+    metricsWrap.style.display = '';
+    tbody.innerHTML = metrics.map(m => `
+      <tr class="text-sm">
+        <td class="py-2 pr-4 text-gray-200 font-medium align-top">${esc(m.metric)}</td>
+        <td class="py-2 pr-4 text-emerald-300 font-mono align-top">${esc(m.value)}</td>
+        <td class="py-2 text-gray-400 align-top">${esc(m.context)}</td>
+      </tr>`).join('');
+  } else {
+    metricsWrap.style.display = 'none';
+    metricsWrap.insertAdjacentHTML('afterend', '');  // idempotent; note is in noneNote below
+  }
+
+  // Guidance
+  const guidanceEl = $('#s-guidance');
+  emptyEl(guidanceEl);
+  const guidance = data.guidance || [];
+  guidanceEl.innerHTML = guidance.length
+    ? `<ul class="space-y-1.5 text-sm text-gray-300">${guidance.map(bullet).join('')}</ul>`
+    : noneNote('guidance');
+
+  // Management Commentary
+  const mgmtEl = $('#s-mgmt');
+  emptyEl(mgmtEl);
+  const mgmt = data.management_commentary || [];
+  mgmtEl.innerHTML = mgmt.length
+    ? `<ul class="space-y-1.5 text-sm text-gray-300">${mgmt.map(bullet).join('')}</ul>`
+    : noneNote('management commentary');
+
+  // Segment Performance
+  const segsEl = $('#s-segments');
+  emptyEl(segsEl);
+  const segs = data.segment_performance || [];
+  if (segs.length) {
+    segsEl.innerHTML = segs.map(seg => `
+      <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-4">
+        <div class="text-xs font-bold text-teal-400 uppercase tracking-wider mb-1.5">${esc(seg.segment)}</div>
+        <p class="text-sm text-gray-300 leading-relaxed">${esc(seg.notes)}</p>
+      </div>`).join('');
+  } else {
+    segsEl.innerHTML = noneNote('segment performance');
+  }
+
+  // Notable Q&A
+  const qaEl = $('#s-qa');
+  emptyEl(qaEl);
+  const qa = data.notable_qa || [];
+  if (qa.length) {
+    qaEl.innerHTML = qa.map(q => `
+      <div class="bg-gray-800/40 border border-gray-700/50 rounded-xl p-4 space-y-2">
+        <div class="flex items-start gap-2">
+          <span class="flex-none text-pink-400 font-bold text-xs mt-0.5">Q</span>
+          <div class="text-sm text-gray-200">${esc(q.question)}
+            ${q.asked_by ? `<span class="ml-1 text-[11px] bg-gray-700 text-gray-400 rounded px-1.5 py-0.5">${esc(q.asked_by)}</span>` : ''}
+          </div>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="flex-none text-cyan-400 font-bold text-xs mt-0.5">A</span>
+          <p class="text-sm text-gray-300 leading-relaxed">${esc(q.answer)}</p>
+        </div>
+      </div>`).join('');
+  } else {
+    qaEl.innerHTML = noneNote('Q&amp;A');
+  }
+
+  // Risks
+  const risksEl = $('#s-risks');
+  emptyEl(risksEl);
+  const risks = data.risks || [];
+  if (risks.length) {
+    risksEl.innerHTML = risks.map(r => bullet(r)).join('');
+    $('#s-risks-wrap').style.display = '';
+  } else {
+    $('#s-risks-wrap').style.display = 'none';
+  }
+
+  // ── Markdown tab ──
+  $('#md-view').textContent = s.markdown_text || '';
+
+  // ── JSON tab ──
+  $('#json-view').textContent = JSON.stringify(s, null, 2);
+
+  // Show reader
+  $('#welcome-panel').classList.add('hidden');
+  $('#reader-panel').classList.remove('hidden');
+
+  // Reset to active tab
+  switchTab(activeTab);
+}
+
+/* ── Tab switching ───────────────────────────────────────────── */
+function switchTab(name) {
+  activeTab = name;
+  $$('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === name);
+    if (btn.dataset.tab === name) btn.classList.add('text-blue-400');
+    else btn.classList.remove('text-blue-400');
+  });
+  $$('.tab-content').forEach(el => el.classList.toggle('hidden', el.id !== `tab-${name}`));
+}
+
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+/* ── Copy button ─────────────────────────────────────────────── */
+$('#copy-btn').addEventListener('click', async () => {
+  let text = '';
+  if (activeTab === 'json') text = $('#json-view').textContent;
+  else if (activeTab === 'markdown') text = $('#md-view').textContent;
+  else {
+    // For structured view, copy the JSON
+    text = $('#json-view').textContent;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = $('#copy-btn');
+    btn.textContent = '✓ Copied';
+    setTimeout(() => { btn.innerHTML = `<svg class="w-3.5 h-3.5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Copy`; }, 2000);
+  } catch { showToast('Copy failed — check browser permissions', 'amber'); }
+});
+
+/* ── Load summaries on startup ─────────────────────────────── */
+async function loadSummaries() {
+  try {
+    const res = await fetch('/api/summaries');
+    if (!res.ok) return;
+    const { summaries: list } = await res.json();
+    summaries = [];
+    for (const s of list) upsertSummary(s);
+    renderSidebar();
+    // Auto-select first
+    if (summaries.length > 0 && selectedId === null) {
+      openSummary(summaries[0].id);
+    }
+  } catch (e) {
+    console.error('Failed to load summaries', e);
+  }
+}
+
+/* ── WebSocket ───────────────────────────────────────────────── */
+function setWsStatus(connected) {
+  wsReady = connected;
+  const dot   = $('#ws-dot');
+  const label = $('#ws-label');
+  if (connected) {
+    dot.className   = 'w-2 h-2 rounded-full bg-green-400';
+    label.className = 'text-xs font-medium text-green-400';
+    label.textContent = 'Connected';
+  } else {
+    dot.className   = 'w-2 h-2 rounded-full bg-amber-400 pulse-dot';
+    label.className = 'text-xs font-medium text-amber-400';
+    label.textContent = 'Reconnecting…';
+  }
+}
+
+function connectWS() {
+  if (reconnectTimer) clearTimeout(reconnectTimer);
+
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  ws = new WebSocket(`${proto}//${location.host}/ws`);
+
+  ws.addEventListener('open', () => {
+    setWsStatus(true);
+    // Keep-alive ping every 20s
+    const ping = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) ws.send('ping');
+      else clearInterval(ping);
+    }, 20000);
+  });
+
+  ws.addEventListener('message', (evt) => {
+    let msg;
+    try { msg = JSON.parse(evt.data); } catch { return; }
+
+    if (msg.event === 'connected') {
+      // Initial stats from server
+      fetchHealth();
+    } else if (msg.event === 'new_summary') {
+      // msg fields: id, data, markdown, created_at
+      const data = msg.data || {};
+      const item = {
+        id:            msg.id,
+        filing_id:     null,
+        company:       data.company       || '',
+        scrip_code:    data.scrip_code    || '',
+        nse_symbol:    data.nse_symbol    || '',
+        quarter:       data.quarter       || '',
+        call_date:     data.call_date     || '',
+        source:        data.source        || '',
+        source_url:    data.source_url    || '',
+        data:          data,
+        markdown_text: msg.markdown       || '',
+        created_at:    msg.created_at     || new Date().toISOString(),
+      };
+      const wasEmpty = selectedId === null;
+      upsertSummary(item);
+      renderSidebar();
+      showToast(`New summary: ${item.nse_symbol} — ${item.quarter}`, 'green');
+      fetchHealth();
+      if (wasEmpty) openSummary(item.id);
+    } else if (msg.event === 'pong') {
+      // keep-alive ack — no-op
+    }
+  });
+
+  ws.addEventListener('close', () => {
+    setWsStatus(false);
+    reconnectTimer = setTimeout(connectWS, 3500);
+  });
+
+  ws.addEventListener('error', () => {
+    ws.close();
+  });
+}
+
+/* ── Search filter ───────────────────────────────────────────── */
+$('#search-input').addEventListener('input', renderSidebar);
+
+/* ── Health polling ─────────────────────────────────────────── */
+healthInterval = setInterval(fetchHealth, 10_000);
+
+/* ── Relative-time re-render every minute ───────────────────── */
+setInterval(() => {
+  const lastPollEl = $('#hdr-last-poll');
+  // Stored in the last fetchHealth call; just re-call cheaply
+  fetchHealth();
+}, 60_000);
+
+/* ── Bootstrap ───────────────────────────────────────────────── */
+(async () => {
+  await loadSummaries();
+  fetchHealth();
+  connectWS();
+})();
+</script>
+</body>
+</html>
