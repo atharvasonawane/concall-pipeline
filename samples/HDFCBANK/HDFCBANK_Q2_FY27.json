@@ -1,0 +1,221 @@
+{
+  "company": "HDFC Bank Ltd",
+  "scrip_code": "500180",
+  "nse_symbol": "HDFCBANK",
+  "quarter": "Q2 FY27",
+  "call_date": "October 17, 2026",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d7e45614-ae12-4bb9-b92d-623b3a63f166.pdf",
+  "tldr": [
+    "Deposits grew 18.8% YoY (Rs 1,57,000 crores in Q2) and total AUM rose 15.3% YoY (loan growth of Rs 1,58,000 crores), supported by special FCNR (B) inflows.",
+    "Quarterly PAT reached Rs 19.5 billion, representing 12.7% growth YoY excluding trading gains, with ROA standing at 1.8%.",
+    "Asset quality remained pristine with GNPA down 13 bps YoY to 1.11% and credit costs low at 44 bps.",
+    "Management noted net interest margins are at the bottom and expected to trace neutral-to-upward from next quarter, with floating rate loans accounting for ~70% of the book."
+  ],
+  "management_commentary": [
+    "The GDP growth in Q2 FY27 has been better than anticipated and high performance indicators reflect sustained momentum.",
+    "Deposits increased 18.8% year-on-year on a reported basis, including a 4 percentage point lift from special FCNR (B) window.",
+    "Total AUM grew 15.3% year-on-year, including a 1.9% impact of FCNR (B) leverage, with SME and retail assets leading the charge.",
+    "New credit card issuances at 1.4 million have grown by nearly 19% quarter-on-quarter.",
+    "Our asset quality remains pristine, with GNPA at 1.11%, 13 basis points lower than year-on-year.",
+    "Credit costs remain low at 44 basis points, the risk weights to total assets at 69%.",
+    "The bank's well-balanced performance translated to ROA of 1.8%, and quarterly PAT of Rs 19.5 billion, which is a growth of 12.7% approximately if you exclude the trading gains.",
+    "At an aggregate level, we did have a deposit growth of Rs 1,57,000 crores, and we had a loan growth of Rs 1,58,000 crores in this quarter, so sources and uses are largely matched within the quarter.",
+    "The floating rate book is approximately 70% of the total book, and the 25 basis points change that has happened in October should largely be factored in by December.",
+    "From a trajectory point of view, margin is at the bottom, and the trajectory will be upward from the next quarter onwards.",
+    "Wholesale and retail segments have very similar and comparable return on asset (ROA), as high margin and low margin products compensate through cost dynamics and credit cost dynamics.",
+    "Branch-driven deposits are at about 80% or so of the total deposits.",
+    "The draft insurance policy is in a draft form calling for comments due by end of sometime in November, and the cut down in the commission rates is quite high.",
+    "PSL achievement is at an aggregate level of about 50% or so, with scarcity and high costs in the small and marginal and weaker section last 2 miles.",
+    "Kaizad has requested for an early retirement by end of December."
+  ],
+  "guidance": [
+    "Net of rate change tailwinds and FCNR headwind offsets, margins can be neutral to positive going forward.",
+    "We would like to operate LCR between 110 and 120, probably somewhere in the middle at 115."
+  ],
+  "segment_performance": [
+    {
+      "segment": "Retail CASA",
+      "notes": "Retail CASA growth was about 11.2% year-on-year compared to 9% a year ago."
+    },
+    {
+      "segment": "Retail Assets ex Agri",
+      "notes": "September'26 annual growth is about 11.2% compared to 9.1% as of June'26 and 7.4% as of March'26."
+    },
+    {
+      "segment": "MSME and Mid-Market",
+      "notes": "September'26 EOP loan growth has grown 23.5% year-on-year compared to 17% to 18% year-on-year growth levels seen in the last few quarters."
+    },
+    {
+      "segment": "Agriculture",
+      "notes": "Book growth is at a single-digit growth."
+    },
+    {
+      "segment": "Retail and MSME Space",
+      "notes": "You will see us having certainly come back with more vigor on our retail assets and MSME space, with certain products giving the same return as wholesale banking."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Deposits year-on-year growth",
+      "value": "18.8%",
+      "context": "Reported basis including a 4 percentage point lift from special FCNR (B) window."
+    },
+    {
+      "metric": "Deposit Growth",
+      "value": "Rs 1,57,000 crores",
+      "context": "Achieved in this quarter."
+    },
+    {
+      "metric": "CASA overall growth",
+      "value": "10.8%",
+      "context": "On an overall basis."
+    },
+    {
+      "metric": "Retail CASA growth",
+      "value": "11.2%",
+      "context": "Year-on-year compared to 9% a year ago."
+    },
+    {
+      "metric": "Branch-driven Deposits Proportion",
+      "value": "80%",
+      "context": "Branch-driven deposits is at about 80% or so of the total deposits."
+    },
+    {
+      "metric": "Total AUM growth",
+      "value": "15.3%",
+      "context": "Year-on-year, including a 1.9% impact of FCNR (B) leverage."
+    },
+    {
+      "metric": "Loan Growth",
+      "value": "Rs 1,58,000 crores",
+      "context": "Achieved in this quarter."
+    },
+    {
+      "metric": "Retail disbursements",
+      "value": "Rs 90,000 crores",
+      "context": "Crossed during Q2 FY27 as against Rs 76,000 crores in Q1 of this year."
+    },
+    {
+      "metric": "Floating Rate Book Proportion",
+      "value": "70%",
+      "context": "Approximately 70% of the total loan book."
+    },
+    {
+      "metric": "New credit card issuances growth",
+      "value": "19%",
+      "context": "Quarter-on-quarter, reaching 1.4 million issuances."
+    },
+    {
+      "metric": "GNPA",
+      "value": "1.11%",
+      "context": "13 basis points lower than year-on-year."
+    },
+    {
+      "metric": "Credit costs",
+      "value": "44 basis points",
+      "context": "Remain low."
+    },
+    {
+      "metric": "Risk weights to total assets",
+      "value": "69%",
+      "context": "Bank's ratio."
+    },
+    {
+      "metric": "ROA",
+      "value": "1.8%",
+      "context": "Translates from well-balanced performance."
+    },
+    {
+      "metric": "Quarterly PAT growth",
+      "value": "12.7%",
+      "context": "Excluding trading gains, reaching Rs 19.5 billion."
+    },
+    {
+      "metric": "Cost of funds",
+      "value": "4.4%",
+      "context": "Flat quarter-to-quarter."
+    },
+    {
+      "metric": "Cost to Assets",
+      "value": "1.74, 1.73",
+      "context": "Cost to assets is at about 1.74, 1.73 thereabouts."
+    },
+    {
+      "metric": "LCR Ratio",
+      "value": "113%",
+      "context": "Current LCR level mentioned in the discussion."
+    },
+    {
+      "metric": "PSL achievement",
+      "value": "about 50% or so",
+      "context": "At aggregate level"
+    }
+  ],
+  "notable_qa": [
+    {
+      "question": "So when do you see the proportion of retail deposits inching up now? Because it's come off a bit over the last few quarters. And then my second question is that you do have a sizable agri book. There have been droughts. So any impact you see either on your small business loans or on your agri/agri-related loans from that? And my third question is for Anup. I know it's early days. But if at all, he sees any strategy changes in HDFC Life?",
+      "answer": "Management noted that structural and foundation improvements will have a massive impact moving forward, and noted that extraordinary outflows masked underlying momentum. Kaizad Bharucha noted that agriculture sowing remained largely constant with a marginal decrease of about 1.5% to 2% and gross NPA on agri remained largely constant without signs of concern.",
+      "asked_by": "Mahrukh Adajania"
+    },
+    {
+      "question": "What is ideally leading to this margin decline? And the related question is on interest expense side, particularly this time, there is a sequential uptick in the absolute term. And it appears like the cost of funds have actually gone up quite significantly sequentially... So what is actually driving that cost further up?",
+      "answer": "Srinivasan Vaidyanathan clarified that the cost of funds remained flat quarter-to-quarter at about 4.4% and the mix of FCNR deposits that came in outweighed and offset repricing of the back book.",
+      "asked_by": "Kunal Shah"
+    },
+    {
+      "question": "How are you deploying the FCNR funds? How much of it will be used to retire wholesale borrowings? And at what incremental yields are you able to lend or invest in the money markets until you find the loan deployment opportunities? And specifically in the next quarter, how do you think the margins move?",
+      "answer": "Srinivasan Vaidyanathan stated that FCNR deposits are deployed to get benefits of PSL and that deposit growth and loan growth were largely matched within the quarter.",
+      "asked_by": "Rikin Shah"
+    },
+    {
+      "question": "Specifically in the next quarter, with full-quarter FCNR impact on your cost of funds, how do you think the margins move?",
+      "answer": "Net of the FCNR headwind and rate change tailwind offsets, margins can be neutral to positive, and the trajectory is at the bottom moving upward from the next quarter onwards.",
+      "asked_by": "Rikin Shah"
+    },
+    {
+      "question": "Can we think like that at now that is the trajectory to increase our margins going ahead? ... Q-o-Q margins by 8 bps. So, something like that can be the trajectory going ahead for HDFC Bank also?",
+      "answer": "You have to look at it in a more wholesome manner, not quarter-on-quarter shifting goalposts, but we will come back with more vigor on retail assets and MSME space.",
+      "asked_by": "Parag Thakkar"
+    },
+    {
+      "question": "Now, in the last rate cycle, HDFC Bank cut their MCLR much more than ICICI and Axis. Just wanted to understand the reasons behind that and in a rate hike cycle, could we expect the same?",
+      "answer": "MCLR operates on rate dynamics of the last day of the prior period and factors in low cost to assets and credit cost dynamics; the proportion of our book priced to MCLR is minuscule, single digit.",
+      "asked_by": "Piran Engineer"
+    },
+    {
+      "question": "Just wanted to understand, is it really a function of our loan mix changing towards corporate, or is it more a function that in each cohort we are seeing better slippage outcomes?",
+      "answer": "We are seeing better outcomes across most of these portfolios on the slippages, so it is not just mix; it is a combination across all books, and the credit environment has been benign for a long time.",
+      "asked_by": "Piran Engineer"
+    },
+    {
+      "question": "What would be your guidance to him in terms of, with hindsight, what were maybe one or two or three mistakes that have happened over the last three to five years? ... Do you think that on the current spreads that the industry is making, the industry is able to make an ROE above cost of equity?",
+      "answer": "There is significant opportunity in districts where we are 2 to 3 percentage points lower than average market share, and retail CASA ratio is a very healthy number in the late 40s.",
+      "asked_by": "Chintan"
+    },
+    {
+      "question": "How do you look at trend over the next 2, 3 years? Will the operating leverage, will the gains from digitization continue to drive a similar trend?",
+      "answer": "Digitization and AI investments mean we will maintain staff count and move more people to the frontline, keeping headcount flat and increasing over three, four years.",
+      "asked_by": "Nitin Aggarwal"
+    },
+    {
+      "question": "Will this become a constraint on your incremental loan growth going ahead if the deposit mobilization remains relatively weak? And further, post the FCNR thing, we have still seen HDFC Bank be quite active in the CD market.",
+      "answer": "We would like to operate between 110 and 120 LCR, and CD issuances are part of market opportunities and managing certain outflows.",
+      "asked_by": "Ankit Bihani"
+    },
+    {
+      "question": "And on the PSL, the question on PSL?",
+      "answer": "See, our PSL achievement is at aggregate level, about 50% or so. So aggregate level, we are quite okay. The place where we always scramble around to make it is the last 2 miles on the small and marginal and weaker section that they have a dual qualification.",
+      "asked_by": "Ankit Bihani"
+    }
+  ],
+  "risks": [
+    "Potential shortfall in monsoon affecting agriculture and related outputs.",
+    "Extraordinary outflows in retail or wholesale deposits masking underlying momentum.",
+    "Higher proportion of time deposits or FCNR deposits affecting the cost mix.",
+    "Full-quarter impact of FCNR will be a headwind that will offset rate change tailwinds.",
+    "Incremental accretion to low-cost current and savings accounts in the system is becoming smaller due to a structural shift in household savings behavior.",
+    "Draft insurance norms propose high cuts in commission rates with potential impact.",
+    "Short by a few percentage points on small and marginal and weaker section PSL requirements, where the target is scarce and cost is high."
+  ]
+}

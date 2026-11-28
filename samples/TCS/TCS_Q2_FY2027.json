@@ -1,0 +1,237 @@
+{
+  "company": "Tata Consultancy Services Ltd",
+  "scrip_code": "532540",
+  "nse_symbol": "TCS",
+  "quarter": "Q2 FY2027",
+  "call_date": "October 08, 2026",
+  "source": "BSE",
+  "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/7dc14216-f892-46f1-bf82-5c7b387a83b9.pdf",
+  "tldr": [
+    "Revenue for Q2 FY2027 stood at ₹73,188 crore, up 0.5% QoQ and 2.8% YoY in constant currency, supported by 1.2% QoQ growth in international markets.",
+    "Quarterly order book (TCV) reached US$9.6 billion, excluding the Porsche and Best Buy deals, while annualized AI revenue crossed $3.1 billion, representing over 10% of total revenue.",
+    "Operating margin was steady sequentially at 24% and net margin stood at 19%, with cash conversion at 102.2% of net income.",
+    "H2 headwinds include acquisition-related dilution of ~50 bps (primarily MHP), normal seasonal furloughs, and continued growth and ecosystem investments."
+  ],
+  "management_commentary": [
+    "We sustained our growth momentum this quarter, despite an environment that remains selective and uneven.",
+    "Revenue for the quarter was ₹73,188 crore, with constant currency growth of 0.5% sequentially and 2.8% year-on-year.",
+    "International revenue grew 1.2% sequentially in constant currency, led by the United Kingdom at 3.5%, followed by North America and Continental Europe at 0.4% each.",
+    "Our growth has broadened across our core portfolio: BFSI grew 2.5% sequentially, while Manufacturing and Technology and Services each grew 3.1%.",
+    "TCV for the quarter was US$9.6 billion, excluding the Porsche and Best Buy deals.",
+    "Annualized AI revenue reached $3.1 billion and crossed 10% of overall revenue, growing across every vertical led by BFSI, Manufacturing, and Life Sciences and Healthcare.",
+    "Operating margins remained stable sequentially at 24% and net margins were 19%.",
+    "We are prioritizing investments for growth while maintaining margin discipline, though our long-term aspiration continues to be 26% to 28%.",
+    "In the second half, we anticipate headwinds from acquisition-related dilution (particularly MHP impacting ~50 basis points), normal furlough seasonality, and continued ecosystem investments.",
+    "BSNL can provide a cushion for the next couple of quarters, but regional markets will be volatile as deliveries tend to be lumpy.",
+    "LTM attrition in IT services reduced by 30 basis points sequentially to 13.3%."
+  ],
+  "guidance": [],
+  "segment_performance": [
+    {
+      "segment": "BFSI",
+      "notes": "Grew 2.5% sequentially and 3.9% year-on-year in constant currency; one of the top three verticals leading in AI revenue growth rate."
+    },
+    {
+      "segment": "Manufacturing",
+      "notes": "Grew 3.1% sequentially and 4.2% year-on-year; among the top three verticals leading in AI revenue growth rate."
+    },
+    {
+      "segment": "Technology and Services",
+      "notes": "Grew 3.1% sequentially and 4.8% year-on-year, actively adopting AI trends."
+    },
+    {
+      "segment": "Consumer Business",
+      "notes": "Declined by 0.7% sequentially and 1% year-on-year; showed improvement from previous quarter, with Q3 being seasonally important and medium-term growth expected to improve."
+    },
+    {
+      "segment": "Life Sciences and Healthcare",
+      "notes": "Grew 0.3% sequentially with stable demand; among the top three verticals leading in AI revenue growth rate."
+    },
+    {
+      "segment": "Communications and Media",
+      "notes": "Broadly flat performance."
+    },
+    {
+      "segment": "Energy, Resources, and Utilities",
+      "notes": "Declined 0.5% sequentially; softened this quarter but structurally expected to recover in the medium term."
+    },
+    {
+      "segment": "Regional Markets / India / BSNL",
+      "notes": "India grew 6% YoY and Regional Markets grew 3.6% YoY; India declined ~10% QoQ due to a project deferral. BSNL offers support over the next couple of quarters, but regional markets remain volatile due to lumpy non-annuity deliveries."
+    },
+    {
+      "segment": "North America",
+      "notes": "Grew 0.4% sequentially, lagging the company average, but client discussions and TCV look good, with revenue expected to recover soon."
+    }
+  ],
+  "key_metrics": [
+    {
+      "metric": "Revenue",
+      "value": "₹73,188 crore",
+      "context": "Quarterly revenue for the quarter ended September 30, 2026."
+    },
+    {
+      "metric": "Constant Currency Revenue Growth",
+      "value": "0.5% QoQ and 2.8% YoY",
+      "context": "Overall constant currency growth."
+    },
+    {
+      "metric": "International Revenue Growth QoQ",
+      "value": "1.2%",
+      "context": "Sequential growth in constant currency across international markets."
+    },
+    {
+      "metric": "TCV",
+      "value": "US$9.6 billion",
+      "context": "Total contract value for Q2, excluding Porsche and Best Buy deals."
+    },
+    {
+      "metric": "Annualized AI Revenue",
+      "value": "$3.1 billion",
+      "context": "Crossed 10% of overall revenue, growing across every vertical."
+    },
+    {
+      "metric": "Operating Margin",
+      "value": "24%",
+      "context": "Stable sequentially during the quarter."
+    },
+    {
+      "metric": "Net Margin",
+      "value": "19%",
+      "context": "Reported net margin for Q2."
+    },
+    {
+      "metric": "DSO",
+      "value": "74 days",
+      "context": "Constant sequentially in dollar terms."
+    },
+    {
+      "metric": "Cash Conversion",
+      "value": "102.2%",
+      "context": "Percentage of net income converted to cash."
+    },
+    {
+      "metric": "Funds Invested",
+      "value": "$5.98 billion",
+      "context": "Invested funds at the end of the period."
+    },
+    {
+      "metric": "Workforce",
+      "value": "598,056 associates",
+      "context": "Total workforce count at the end of the quarter."
+    },
+    {
+      "metric": "Learning Hours",
+      "value": "17.1 million hours",
+      "context": "Represented a 17% QoQ increase."
+    },
+    {
+      "metric": "LTM Attrition in IT Services",
+      "value": "13.3%",
+      "context": "Reduced by 30 basis points sequentially."
+    },
+    {
+      "metric": "MHP Deal Margin Dilution Impact",
+      "value": "about 50 basis points",
+      "context": "Headwind depending on the timing of closure and integration start."
+    },
+    {
+      "metric": "University Graduate Onboarding",
+      "value": "10,000",
+      "context": "Onboarded globally this year."
+    }
+  ],
+  "notable_qa": [
+    {
+      "question": "Your core markets’ growth accelerated quite nicely in this quarter. Do you think the momentum in this part in the international business to continue in the coming quarters as well?",
+      "answer": "Looking at all the parameters, on a medium-term basis, looking at the TCV, looking at the pipeline and the client conversations that we are having, we're confident that growth momentum will continue.",
+      "asked_by": "Sudheer Guntupalli"
+    },
+    {
+      "question": "Given these two verticals also are the ones which are early adopters of technology, is it fair to sort of assume or conclude that AI deflation impact, at least in these two verticals, is now more than offset by incrementality of AI opportunity?",
+      "answer": "There is a deflation because of the productivity benefit. But also, these industries use AI for modernization, and it also creates vendor consolidation opportunities. We don't want to conclude by saying that the deflation part is complete, but I think there are a number of opportunities in these industries we are working on, which gives us confidence that the growth can continue.",
+      "asked_by": "Sudheer Guntupalli"
+    },
+    {
+      "question": "On the subcon increase this quarter, should we see this as a proxy for visa cost, given that we would not have applied for a lot of visas, given the sharp jump in visa fee last year?",
+      "answer": "The overall increase in subcon has been across India as well as overseas. It is more to meet near-term demand-supply skill mismatches. Some part of it could be linked to visa fee hike also, but not completely.",
+      "asked_by": "Sudheer Guntupalli"
+    },
+    {
+      "question": "We've seen the India revenue decline by about 10% and also seen a slight decline in the 100 million clients as well this quarter and 50 million clients as well. Are both these client metrics decline, and India revenue correlated, and what caused this revenue decline in India?",
+      "answer": "In India, we had a project deferral, which caused this revenue decrease. On the client metric, we had only one specific drop. The second is coming because of the currency exchange. The account, which was at the cusp, dropped below the 100 million band, because of the currency movement.",
+      "asked_by": "Ravi Menon"
+    },
+    {
+      "question": "With AI revenues now hitting 10%, can we say that from here, growth has troughed out if you look at, say, on a last two, three years basis compared to looking at the next two, three years? Would you say that you're more optimistic that growth would be faster in the next two, three years compared to the last two, three years?",
+      "answer": "Our new services revenues did well this quarter. Traditional services vendor consolidation and AI-powered software engineering, IT ops, how we innovate in execution is helping us differentiate and grow market share in traditional services also.",
+      "asked_by": "Ravi Menon"
+    },
+    {
+      "question": "To get back towards 26%, which is the aspirational margin, do you think that we'll be able to bring down subcontracting costs over time, or what are the key levers that could take you towards 26%?",
+      "answer": "Our long-term aspiration remains unchanged, continues to be 26% to 28%. In the near term, we will continue to prioritize investments for growth. Subcon expenses, given the rate at which it has increased, definitely is one of the levers. Also, some of the investments will start to deliver results. Traditional levers like productivity or utilization will also continue.",
+      "asked_by": "Ravi Menon"
+    },
+    {
+      "question": "This quarter, we saw AI revenue grow by 19%, while the traditional non-AI revenue declined. Should we interpret this as AI increasingly substituting the traditional services, or we are seeing incremental client spending? And what needs to happen for AI to become the overall revenue growth driver?",
+      "answer": "Definitely, we see AI as a net new driver of new opportunities. More and more AI is becoming pervasive in an organization and playing a role in every transformation a company embarks on.",
+      "asked_by": "Ruchi Mukhija"
+    },
+    {
+      "question": "Secondly, on margin. So, this quarter we saw a gross margin decline sequentially despite this quarter not having any wage hike impact. Samir, could you quantify how much of this we see structural, meaning we are making active investments for AI, and how much of this is temporary?",
+      "answer": "The increase which is in subcontractors, third-party expenses, directly reflects on the gross margin. The other investments which I talked about are more SG&A linked investments. In the second half, we anticipate a few headwinds like acquisition-related dilution in MHP, furlough seasonality, and ecosystem investments.",
+      "asked_by": "Ruchi Mukhija"
+    },
+    {
+      "question": "Wanted your thoughts on the regional markets, more specifically in the context of the BSNL deal. Do you think that should sort of lend to some sort of support as we get into the second half? The second bit is, in the context of we entering Q3, any thoughts you have from a furlough perspective in conversations with clients? And third, from a margin perspective... when do you think investments really peak out?",
+      "answer": "BSNL can provide a cushion for the next couple of quarters, but regional markets will be volatile; deliveries tend to be lumpy. In Q3, furlough will be very similar to previous years. On margins, we want to inch up while prioritizing investments and focusing on growth.",
+      "asked_by": "Nitin Padmanabhan"
+    },
+    {
+      "question": "Have you seen that trend continue in this quarter as well? Are the clients also kind of moving away from the mainstream LLMs to some sort of small language models... any specific pockets or verticals where we're seeing more of this at this point?",
+      "answer": "Discussion on infrastructure to intelligence and agent control planes continue, with strong success this quarter. AI revenue is growing across every vertical, led by BFSI, Manufacturing, and Life Sciences and Healthcare.",
+      "asked_by": "Vibhor Singhal"
+    },
+    {
+      "question": "Is it fair to assume that the guidance is still intact for reaching 25% by 4Q, if I exclude the 50 bps kind of adverse impact from MHP consolidation?",
+      "answer": "There would be pluses and minuses. On an overall basis, we will balance investment priorities and disciplined execution, and work towards inching margins higher.",
+      "asked_by": "Sandeep Shah"
+    },
+    {
+      "question": "Is your AI revenues accretive to the gross margins at the company level? What is the capacity creation on the bench side reflecting? At what point in time can data center business start contributing to revenues?",
+      "answer": "AI revenues are coming in at a much higher margin than company average. Capacity creation reflects demand for new-age skills. Data center expansion takes about 18 to 24 months before revenues start kicking in once contracts come in.",
+      "asked_by": "Gaurav Rateria"
+    },
+    {
+      "question": "North America growth is lagging company average... How are you expecting North America growth to play out? And how do ERU and Consumer verticals expect to play out entering H2?",
+      "answer": "Discussions and TCV in North America look good and we expect revenue to recover soon. Consumer business sees Q3 as seasonally important and medium-term growth to improve, with structural recovery in ERU.",
+      "asked_by": "Dipesh Mehta"
+    },
+    {
+      "question": "What is the thought process behind customer deals like Best Buy and MHP where operations are transferred, and are they dilutive on margin?",
+      "answer": "These deals are about organizational transformation to become AI-first and establishing an AI Centre of Excellence, not about productivity or margin dilution concerns.",
+      "asked_by": "Rishi Jhunjhunwala"
+    },
+    {
+      "question": "How do we look at this significant increase in fee to external consultants, cost of equipment/licenses, and project expenses?",
+      "answer": "It is a combination of investing into capacity for future growth and accelerating 360-degree partnership solutions.",
+      "asked_by": "Rishi Jhunjhunwala"
+    },
+    {
+      "question": "Is employee addition running ahead of revenue growth a reflection of confidence in near-term growth?",
+      "answer": "We are seeing demand up especially for next-gen skills, and hiring is to fulfill and capture that demand.",
+      "asked_by": "Kumar Rakesh"
+    },
+    {
+      "question": "What were the areas of negative surprises this quarter which kept growth closer to 1Q levels? And nature of deferrals in India deals?",
+      "answer": "Q2 was good across parameters except regional markets. India deferrals are not related to third-party pass-through and we are confident revenue will come back in the medium term.",
+      "asked_by": "Ashwin Mehta"
+    }
+  ],
+  "risks": [
+    "Acquisition-related dilution, particularly in MHP, impacting margins by about 50 basis points depending on timing of closure and integration.",
+    "Normal seasonal client furloughs in the second half of the year.",
+    "Cost pressures and margin headwinds stemming from continued ecosystem investments and higher subcontracting/third-party expenses.",
+    "Volatility and lumpy project deliveries in regional markets, alongside domestic project deferrals."
+  ]
+}
